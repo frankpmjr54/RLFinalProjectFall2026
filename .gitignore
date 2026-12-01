@@ -1,0 +1,43 @@
+# Local runtime and experiment output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+/runs/
+*.tmp
+
+# Local credentials and environment configuration
+.env
+.env.*
+*.env
+.envrc
+.aws/
+.azure/
+.ssh/
+.gnupg/
+.codex/
+.agents/
+.netrc
+.npmrc
+.pypirc
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+secrets/
+credentials/
+secrets.*
+credentials.*
+*service-account*.json
+*api-key*
+*api_key*
+settings.local.json
+
+# Local report material and spreadsheets
+/Background papers/
+/report images/
+/*.docx
+/*.xlsx

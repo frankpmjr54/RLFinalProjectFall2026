@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gridworld Lab</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><span class="badge">MULTI-AGENT REINFORCEMENT LEARNING</span><h1>Gridworld Lab<span> / 01</span></h1><p>Two learners. One destination. Timing is everything.</p></header>
+<main>
+<section class="panel settings"><h2>Experiment settings</h2><p>Saved as JSON. Changes apply to the next training run.</p><form id="settings"></form><button id="save">Save settings</button><details><summary>Edit raw JSON</summary><textarea id="raw" rows="16" aria-label="JSON configuration"></textarea><button id="apply">Apply JSON & save</button></details></section>
+<section class="panel stage"><div class="title"><h2>Live environment</h2><span id="status" role="status">Idle</span></div><div class="legend"><span class="a">● Agent A</span><span class="b">● Agent B</span><span>★ Shared goal</span></div><div id="grid" aria-label="Grid world"></div><div id="frame">Train a policy, then watch an evaluation episode.</div><div class="controls"><button id="train">Train</button><button id="pause">Pause training</button><button id="stop">Stop & save</button><button id="watch">Watch trained agents</button><button id="play">Pause playback</button><button id="reset">Reset playback</button></div><label>Playback speed <input id="speed" type="range" min="50" max="1000" value="350"> <span>fast ↔ slow</span></label><p id="observation">Communication consumes an action and reports the sender's current position.</p></section>
+<section class="panel results"><h2>Training results</h2><progress id="progress" max="1" value="0"></progress><div id="metrics">No completed training batches yet.</div><canvas id="chart" width="900" height="180" aria-label="Synchronization rate during training"></canvas><p>Chart: synchronized arrival rate per training batch (exploration enabled).</p><p id="run"></p></section>
+<section class="panel evaluation">
+  <h2>Post-training comparison</h2>
+  <p>Each completed training run is evaluated over 1,000 episodes with learning and exploration disabled.</p>
+  <table id="evaluation-table">
+    <thead><tr><th scope="col">Metric</th><th scope="col">Q-learning</th><th scope="col">DQN</th><th scope="col">SARSA</th></tr></thead>
+    <tbody>
+      <tr data-metric="coordinated_success"><th scope="row">Coordinated success</th><td>—</td><td>—</td><td>—</td></tr>
+      <tr data-metric="avg_communications"><th scope="row">Avg. communications</th><td>—</td><td>—</td><td>—</td></tr>
+      <tr data-metric="avg_reward"><th scope="row">Avg. team reward</th><td>—</td><td>—</td><td>—</td></tr>
+      <tr data-metric="avg_steps_to_completion"><th scope="row">Avg. steps to completion</th><td>—</td><td>—</td><td>—</td></tr>
+      <tr data-metric="completed_episodes"><th scope="row">Episodes both agents completed</th><td>—</td><td>—</td><td>—</td></tr>
+      <tr data-metric="training_episodes"><th scope="row">Training episodes</th><td>—</td><td>—</td><td>—</td></tr>
+      <tr data-metric="communication_mode"><th scope="row">Communication actions</th><td>—</td><td>—</td><td>—</td></tr>
+      <tr data-metric="run_id"><th scope="row">Evaluated run</th><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>Steps count actions taken by both agents, including communication and wait, averaged over episodes where both reached the goal.</p>
+  <p id="evaluation-comparison-note" role="status" hidden></p>
+</section>
+<section class="panel policy-analysis" id="policy-analysis" hidden>
+  <h2>Trained policy and steps to go</h2>
+  <p><span class="a">Agent A</span> · <span class="b">Agent B</span> · Remaining actions to each agent’s arrival in this greedy playback.</p>
+  <canvas id="steps-curve" width="900" height="220" aria-label="Remaining actions by agent over the playback episode"></canvas>
+  <p id="steps-summary"></p>
+  <label class="policy-agent">Policy grid <select id="policy-agent"><option value="0">Agent A</option><option value="1">Agent B</option></select></label>
+  <p>The grid assumes no received message. Each cell shows a best action, * marks a tie, and + marks a move that sends a message. Select a cell to inspect its Q-values and V = max Q.</p>
+  <div class="policy-scroll"><div id="policy-grid"></div></div>
+  <p id="policy-detail" aria-live="polite"></p>
+</section>
+</main><div id="notice" role="alert"></div><script src="/static/app.js"></script></body></html>

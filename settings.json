@@ -1,0 +1,23 @@
+{
+  "algorithm": "sarsa",
+  "arrival_reward": 10,
+  "communication_cost": -0.1,
+  "communication_mode": "move_and_communicate",
+  "discount": 0.95,
+  "dqn_learning_rate": 0.001,
+  "episodes": 10000,
+  "epsilon_end": 0.05,
+  "epsilon_start": 1,
+  "goal": [
+    9,
+    9
+  ],
+  "grid_size": 10,
+  "invalid_move_penalty": -1,
+  "learning_rate": 0.2,
+  "max_turns": 100,
+  "retain_messages": false,
+  "seed": 43,
+  "synchronization_bonus": 200,
+  "turn_cost": -0.1
+}
